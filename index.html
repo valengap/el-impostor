@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="description" content="El Impostor - Juego multijugador online gratuito. Jugá con amigos desde tu celular con categorías dinámicas de videojuegos, anime, películas y más.">
+    <title>El Impostor - Juego Multijugador</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Fondo animado -->
+    <div class="bg-particles" id="particles"></div>
+    <div class="bg-gradient"></div>
+
+    <!-- Contenedor principal -->
+    <main class="app-container">
+
+        <!-- ============ PANTALLA 1: INICIO ============ -->
+        <section class="screen active" id="screen-home">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <span class="logo-eye">👁️</span>
+                </div>
+                <h1 class="logo-title">EL IMPOSTOR</h1>
+                <p class="logo-subtitle">¿Quién miente entre nosotros?</p>
+            </div>
+
+            <div class="menu-buttons">
+                <button class="btn btn-primary btn-glow" id="btn-create-room">
+                    <span class="btn-icon">🎮</span>
+                    <span class="btn-text">
+                        <span class="btn-label">Crear Sala</span>
+                        <span class="btn-desc">Armá la partida y esperá a tus amigos</span>
+                    </span>
+                </button>
+
+                <button class="btn btn-secondary" id="btn-join-room">
+                    <span class="btn-icon">🔑</span>
+                    <span class="btn-text">
+                        <span class="btn-label">Unirse a Sala</span>
+                        <span class="btn-desc">Ingresá el código de tu amigo</span>
+                    </span>
+                </button>
+            </div>
+
+
+
+        </section>
+
+        <!-- ============ PANTALLA 2: CREAR SALA ============ -->
+        <section class="screen" id="screen-create">
+            <button class="btn-back" id="btn-back-create">
+                <span>←</span>
+            </button>
+
+            <div class="screen-header">
+                <h2 class="screen-title">Crear Sala</h2>
+                <p class="screen-desc">Configurá la partida</p>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="input-host-name">Tu nombre</label>
+                <input type="text" class="form-input" id="input-host-name" placeholder="Ej: Faker" maxlength="15" autocomplete="off">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Categoría</label>
+                <div class="category-grid" id="category-grid">
+                    <button class="category-card selected" data-category="videojuegos">
+                        <span class="cat-icon">🎮</span>
+                        <span class="cat-name">Videojuegos</span>
+                    </button>
+                    <button class="category-card" data-category="anime">
+                        <span class="cat-icon">⛩️</span>
+                        <span class="cat-name">Anime</span>
+                    </button>
+                    <button class="category-card" data-category="peliculas">
+                        <span class="cat-icon">🎬</span>
+                        <span class="cat-name">Películas</span>
+                    </button>
+                    <button class="category-card" data-category="series">
+                        <span class="cat-icon">📺</span>
+                        <span class="cat-name">Series</span>
+                    </button>
+                    <button class="category-card" data-category="musica">
+                        <span class="cat-icon">🎵</span>
+                        <span class="cat-name">Música</span>
+                    </button>
+                    <button class="category-card" data-category="futbolistas">
+                        <span class="cat-icon">⚽</span>
+                        <span class="cat-name">Futbolistas</span>
+                    </button>
+                </div>
+                <div class="custom-category-wrapper">
+                    <span class="custom-divider-text">o escribí tu propia categoría</span>
+                    <input type="text" class="form-input" id="input-custom-category" placeholder="Ej: Jefes de Dark Souls, Comidas argentinas..." maxlength="60" autocomplete="off">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Impostores</label>
+                <div class="impostor-selector">
+                    <button class="impostor-btn" id="impostor-minus">−</button>
+                    <span class="impostor-count" id="impostor-count">1</span>
+                    <button class="impostor-btn" id="impostor-plus">+</button>
+                </div>
+            </div>
+
+            <button class="btn btn-primary btn-glow btn-full" id="btn-start-room">
+                Crear Sala
+            </button>
+        </section>
+
+        <!-- ============ PANTALLA 3: UNIRSE ============ -->
+        <section class="screen" id="screen-join">
+            <button class="btn-back" id="btn-back-join">
+                <span>←</span>
+            </button>
+
+            <div class="screen-header">
+                <h2 class="screen-title">Unirse a Sala</h2>
+                <p class="screen-desc">Ingresá el código que te pasaron</p>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="input-player-name">Tu nombre</label>
+                <input type="text" class="form-input" id="input-player-name" placeholder="Ej: Goku" maxlength="15" autocomplete="off">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Código de Sala</label>
+                <div class="code-input-group" id="code-input-group">
+                    <input type="text" class="code-input" maxlength="1" data-index="0" inputmode="text" autocomplete="off">
+                    <input type="text" class="code-input" maxlength="1" data-index="1" inputmode="text" autocomplete="off">
+                    <input type="text" class="code-input" maxlength="1" data-index="2" inputmode="text" autocomplete="off">
+                    <input type="text" class="code-input" maxlength="1" data-index="3" inputmode="text" autocomplete="off">
+                </div>
+            </div>
+
+            <button class="btn btn-primary btn-glow btn-full" id="btn-join-submit">
+                Entrar a la Sala
+            </button>
+        </section>
+
+        <!-- ============ PANTALLA 4: LOBBY ============ -->
+        <section class="screen" id="screen-lobby">
+            <div class="screen-header">
+                <h2 class="screen-title">Sala</h2>
+                <div class="room-code-display">
+                    <span class="room-code-label">Código:</span>
+                    <span class="room-code" id="lobby-room-code">ABCD</span>
+                    <button class="btn-copy" id="btn-copy-code" title="Copiar código">📋</button>
+                </div>
+                <p class="screen-desc" id="lobby-category">Categoría: Videojuegos</p>
+            </div>
+
+            <div class="players-list" id="players-list">
+                <!-- Los jugadores se agregan dinámicamente aquí -->
+            </div>
+
+            <div class="lobby-footer">
+                <p class="players-count"><span id="player-count">1</span> jugadores conectados</p>
+                <button class="btn btn-primary btn-glow btn-full" id="btn-start-game" style="display:none;">
+                    🚀 Empezar Partida
+                </button>
+                <p class="waiting-text" id="waiting-text">Esperando al anfitrión...</p>
+            </div>
+        </section>
+
+        <!-- ============ PANTALLA 5: JUEGO (Rol) ============ -->
+        <section class="screen" id="screen-game">
+            <div class="role-container" id="role-container">
+                <div class="role-card" id="role-card">
+                    <div class="role-card-inner" id="role-card-inner">
+                        <!-- Lado de atrás (tapado) -->
+                        <div class="role-card-back">
+                            <div class="card-mystery">
+                                <span class="mystery-icon">❓</span>
+                                <p>Toca para revelar tu rol</p>
+                            </div>
+                        </div>
+                        <!-- Lado de adelante (revelado) -->
+                        <div class="role-card-front" id="role-card-front">
+                            <!-- Se llenará dinámicamente -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="starter-player-display" id="starter-player-display"></div>
+
+            <div class="game-actions">
+                <button class="btn btn-primary btn-glow btn-full" id="btn-new-round" style="display:none;">
+                    🔄 Nueva Ronda
+                </button>
+                <button class="btn btn-secondary btn-full" id="btn-back-home">
+                    🏠 Volver al Inicio
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+
+
+    <!-- ============ OVERLAY: CARGANDO PALABRAS ============ -->
+    <div class="modal-overlay" id="modal-loading" style="display:none;">
+        <div class="loading-spinner">
+            <div class="spinner-ring"></div>
+            <p class="loading-text">Generando palabras con IA...</p>
+        </div>
+    </div>
+
+    <!-- Firebase SDK (v8) -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+    <script src="words.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
